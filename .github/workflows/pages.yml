@@ -23,9 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Check JavaScript
-        run: node --check dist/app.js
+        run: node --check dist/v1/app.js && node --check dist/v2/app.js && node --check dist/v2/feedback.js
       - name: Verify keyboard protocol
-        run: node --test tests/protocol.test.mjs
+        run: node --test tests/protocol.test.mjs tests/shortcuts.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -3,9 +3,9 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome',headless=True)
     page=browser.new_page()
-    page.goto('http://127.0.0.1:4180/')
+    page.goto('http://127.0.0.1:4180/v1/')
     result=page.evaluate('''async()=>{
-      const {animateTravel}=await import('/travel-motion.js');
+      const {animateTravel}=await import('/v1/travel-motion.js');
       const root=document.createElement('div');root.innerHTML='<strong id="rt-live-value"></strong><div id="rt-live-fill"></div>';document.body.append(root);
       animateTravel(root,null,false,null);
       if(root.querySelector('strong').textContent!=='—')throw Error('Empty state');
@@ -39,6 +39,6 @@ with sync_playwright() as p:
     assert result['before']==result['after'] and result['settled']==3,result
     assert result['differentKey']==0 and result['stopped']==2,result
     page.emulate_media(reduced_motion='reduce')
-    assert page.evaluate('''async()=>{const {animateTravel}=await import('/travel-motion.js');const root=document.createElement('div');root.innerHTML='<strong id="rt-live-value"></strong><div id="rt-live-fill"></div>';document.body.append(root);animateTravel(root,{key:48,mm:3.1},true,175);return root.querySelector('strong').textContent}''')=='3.1'
+    assert page.evaluate('''async()=>{const {animateTravel}=await import('/v1/travel-motion.js');const root=document.createElement('div');root.innerHTML='<strong id="rt-live-value"></strong><div id="rt-live-fill"></div>';document.body.append(root);animateTravel(root,{key:48,mm:3.1},true,175);return root.querySelector('strong').textContent}''')=='3.1'
     print('PASS: intermediate frames, cubic ease-out, no overshoot, continuous retarget, key reset, stop, reduced motion')
     browser.close()

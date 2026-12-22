@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto(os.environ.get('NIZ_TEST_URL', 'http://127.0.0.1:4180/'))
+    page.goto(os.environ.get('NIZ_TEST_URL', 'http://127.0.0.1:4180/v1/'))
     page.wait_for_load_state('networkidle')
     page.locator('.nav-item[data-view="backups"]').click()
     page.get_by_role('heading', name='本地备份', exact=True).wait_for()
