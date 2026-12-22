@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>宁芝键盘网页驱动 Nizy 2.0 alpha — NiZ mini84v6pro 静电容键盘网页改键与 RT 配置工具</title>
+<meta name="description" content="宁芝键盘网页驱动 Nizy 2.0 alpha 是面向 NiZ mini84v6pro（固件 mini84EC(S) V2.3.3）静电容键盘的免安装 WebHID 网页驱动。在浏览器中直接完成改键与层配置、触发行程与 RT 调节、静电容校准，配置与备份保存在本机。支持 macOS / Windows / Linux 上的 Chrome/Edge。">
+<meta name="keywords" content="宁芝键盘网页驱动, Nizy, 宁芝, NiZ, NiZ mini84v6pro, mini84EC(S), 静电容键盘, 网页驱动, WebHID, 改键, 层配置, 触发行程, RT, 快速触发, 静电容校准">
+<link rel="canonical" href="https://fitzsmith2000.github.io/niz-keyboard-web/v2/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="宁芝键盘网页驱动 Nizy 2.0 alpha — NiZ mini84v6pro 静电容键盘网页改键与 RT 配置工具">
+<meta property="og:description" content="免安装的 WebHID 网页驱动，为 NiZ mini84v6pro 静电容键盘提供改键与层配置、触发行程与 RT 调节、静电容校准。支持 macOS / Windows / Linux（Chrome/Edge）。">
+<meta property="og:url" content="https://fitzsmith2000.github.io/niz-keyboard-web/v2/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="宁芝键盘网页驱动 Nizy 2.0 alpha — NiZ mini84v6pro 静电容键盘网页改键与 RT 配置工具">
+<meta name="twitter:description" content="免安装的 WebHID 网页驱动，为 NiZ mini84v6pro 静电容键盘提供改键与层配置、触发行程与 RT 调节、静电容校准。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "宁芝键盘网页驱动 Nizy",
+  "alternateName": "Nizy",
+  "softwareVersion": "2.0 alpha",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "browserRequirements": "Requires a desktop browser with WebHID support (Chrome or Edge)",
+  "description": "面向 NiZ mini84v6pro（固件 mini84EC(S) V2.3.3）静电容键盘的免安装 WebHID 网页驱动，支持改键与层配置、触发行程与 RT 调节、静电容校准。",
+  "url": "https://fitzsmith2000.github.io/niz-keyboard-web/v2/",
+  "inLanguage": "zh-CN",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23181816'/%3E%3Cpath d='M18 46V18h8l12 16V18h8v28h-8L26 30v16z' fill='%23F6F6F4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6 12.5h.01M9 12.5h.01M15 12.5h.01M18 12.5h.01M8.5 15.2h7"/></symbol>
+  <symbol id="ic-travel" viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M6 18V9l4-3 4 3v9"/><path d="M17 6v8"/><path d="m15 12 2 2 2-2"/></symbol>
+  <symbol id="ic-tune" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="ic-counter" viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></symbol>
+  <symbol id="ic-device" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="ic-backup" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
+  <symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="ic-feedback" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-4 3.5V16H5.5A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 8.5h8M8 11.5h5"/></symbol>
+  <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.3"/><path d="M12 16.8h.01"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8h.01"/></symbol>
+  <symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V5"/><path d="m7 9.5 5-5 5 5"/><path d="M5 20h14"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4"/><path d="M12 16.8h.01"/></symbol>
+  <symbol id="ic-chord" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M11 7.5h4.5a2 2 0 0 1 2 2V13"/></symbol>
+  <symbol id="ic-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><span class="brand-text"><span class="brand-line"><span class="brand-name">Nizy</span><span class="pill" id="brand-version">2.0 alpha</span></span><span class="brand-sub">宁芝键盘网页驱动</span></span></div>
+    <div class="device">
+      <span class="device-icon"><svg class="i"><use href="#ic-keyboard"/></svg></span>
+      <span><strong>mini84v6pro</strong><span class="device-state"><i class="dot" id="side-dot"></i><span id="side-state">离线演示</span></span></span>
+    </div>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-item" data-view="keymap" aria-current="page"><svg class="i"><use href="#ic-keyboard"/></svg>自定义按键</button>
+      <button class="nav-item" data-view="rt"><svg class="i"><use href="#ic-travel"/></svg>触发行程与 RT</button>
+      <button class="nav-item" data-view="calibration"><svg class="i"><use href="#ic-tune"/></svg>静电容校准<span class="tag">实验性</span></button>
+      <button class="nav-item" data-view="shortcuts"><svg class="i"><use href="#ic-chord"/></svg>宁芝组合键</button>
+      <button class="nav-item" data-view="settings"><svg class="i"><use href="#ic-settings"/></svg>设置</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="side-feedback" id="side-feedback" type="button"><svg class="i"><use href="#ic-feedback"/></svg><span>使用反馈</span></button>
+      <div class="side-version"><strong>Nizy <span>2.0 alpha</span></strong><span>配置与备份保存在本机</span><span class="side-switch"><a href="../">选择版本</a> · <a href="../v1/">v1 稳定版</a></span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="mode"><i class="dot" id="top-dot"></i><strong id="top-mode">离线演示</strong><span class="sep">·</span><span class="model">mini84v6pro</span></div>
+      <button class="btn btn-sm btn-quiet" id="compat-btn" popovertarget="compat-pop"><svg class="i i-sm"><use href="#ic-info"/></svg>兼容说明</button>
+      <div class="topbar-spacer"></div>
+      <button class="icon-btn" id="undo-all" aria-label="撤销全部修改" title="撤销全部修改" disabled><svg class="i"><use href="#ic-undo"/></svg></button>
+      <button class="btn" id="read" disabled>重新读取</button>
+      <button class="btn" id="connect-btn">连接键盘</button>
+      <span class="save-wrap" id="save-wrap" title=""><button class="btn" id="save-btn" disabled>保存到键盘</button></span>
+    </header>
+
+    <div class="content" id="content">
+      <section class="view" id="view-keymap" aria-label="自定义按键">
+        <div class="stage">
+          <div class="layer-bar">
+            <span class="layer-label">层</span>
+            <div class="layer-groups" id="layer-groups" role="group" aria-label="配置层"></div>
+            <span class="layer-note">Program 1：层 1–3 · Program 2：层 4–6 · Program 3：层 7–9</span>
+          </div>
+          <div class="keyboard" id="keyboard" aria-label="mini84v6pro 84 键布局"></div>
+          <div class="board-legend">
+            <span class="lg"><i class="lg-sel"></i>已选按键</span>
+            <span class="lg"><i class="lg-chg"></i>待保存修改（右上角圆点）</span>
+            <span class="hint">点击键帽选中，再点下方功能即可改键；右键点击键帽撤销该键</span>
+          </div>
+        </div>
+
+        <div class="editor">
+          <section class="panel inspector" aria-label="按键检查器">
+            <div class="insp-head"><h2>按键检查器</h2><span class="insp-scope" id="insp-scope">层 1</span></div>
+            <div class="insp-key">
+              <span class="mini-key" id="insp-phys">Caps</span>
+              <span class="insp-map"><small>当前功能</small><strong id="insp-current">Caps Lock</strong></span>
+            </div>
+            <div class="insp-state" id="insp-state">与读取时一致</div>
+            <div class="tabs" role="tablist" aria-label="功能类型" id="mode-tabs">
+              <button role="tab" data-kind="0" aria-selected="true">改键</button>
+              <button role="tab" data-kind="1" aria-selected="false">连发</button>
+              <button role="tab" data-kind="2" aria-selected="false">宏</button>
+            </div>
+            <div class="combo" id="combo"></div>
+            <div class="combo-actions"><button class="text-link" id="add-mode" aria-pressed="false">组合多个键</button><button class="text-link" id="clear-codes">清空</button></div>
+            <div id="kind-repeat" hidden>
+              <div class="field-row"><label for="repeat-interval">连发间隔</label><input id="repeat-interval" type="number" min="1" max="65535" value="30"><span>原始值</span></div>
+            </div>
+            <div id="kind-macro" hidden>
+              <div class="field-row"><label for="macro-cycles">循环</label><input id="macro-cycles" type="number" min="1" max="255" value="1"><span>次</span></div>
+              <div class="field-row" style="margin-top:6px"><label for="macro-interval">间隔</label><input id="macro-interval" type="number" min="0" max="65535" value="30"><span>原始值</span></div>
+              <label class="field-row" style="margin-top:6px"><input type="checkbox" id="macro-custom-delay"> 单独设置每步延时</label>
+              <div id="macro-steps"></div>
+            </div>
+            <p class="help-line" id="editor-note">在右侧选择功能后应用到这个键。修改先留在页面，最后统一保存到键盘。</p>
+            <div class="insp-actions">
+              <button class="btn" id="revert-key">撤销此键</button>
+              <button class="btn btn-primary" id="apply-key">应用此键</button>
+            </div>
+          </section>
+
+          <section class="panel picker" aria-label="功能选择">
+            <div class="picker-top">
+              <div class="search"><svg class="i"><use href="#ic-search"/></svg><input id="fn-search" type="search" placeholder="搜索功能，如 Esc、音量、左键" aria-label="搜索功能" autocomplete="off"></div>
+              <button class="btn" id="record-btn"><svg class="i i-sm"><use href="#ic-record"/></svg>录入快捷键</button>
+            </div>
+            <div class="cat-tabs" role="tablist" aria-label="功能分类" id="cat-tabs">
+              <button role="tab" data-cat="basic" aria-selected="true">基本字符</button>
+              <button role="tab" data-cat="mods" aria-selected="false">修饰键与 Fn</button>
+              <button role="tab" data-cat="media" aria-selected="false">媒体及音频控制</button>
+              <button role="tab" data-cat="mouse" aria-selected="false">鼠标</button>
+              <button role="tab" data-cat="all" aria-selected="false">全部功能</button>
+            </div>
+            <div class="palette" id="palette" tabindex="0" aria-label="可选功能"></div>
+            <div class="picker-foot"><span id="palette-count"></span><span>点击功能应用到选中的键</span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-rt" hidden aria-label="触发行程与 RT">
+        <div class="rt-head">
+          <h1>触发行程与 RT <span class="tag">实验性</span></h1>
+          <span class="rt-head-note">按物理键设置，适用于全部配置层 · 参数写入与实际触发效果尚未完成实机验收</span>
+        </div>
+        <div class="rt-stage">
+          <div class="rt-toolbar">
+            <div class="rt-tb-group">
+              <span class="rt-count" id="rt-count">已选 0 个按键</span>
+              <button class="btn btn-sm" data-rt-select="all">全选</button>
+              <button class="btn btn-sm" data-rt-select="wasd">WASD</button>
+              <button class="btn btn-sm btn-quiet" data-rt-select="none">清除选区</button>
+            </div>
+          </div>
+          <div class="rt-kb" id="rt-kb" aria-label="mini84v6pro 触发行程键盘"></div>
+          <div class="rt-legend">
+            <span id="rt-board-readout">点击键帽多选 · 数值为触发上限 mm</span>
+            <span class="lg"><i class="lg-rt"></i>左下短横线表示已设置 RT</span>
+            <span class="lg"><i class="lg-chg"></i>待保存修改</span>
+          </div>
+        </div>
+        <div class="rt-bottom">
+          <section class="panel rt-params" aria-label="触发参数">
+            <div class="rt-panel-head"><h2>设置所选按键</h2><span class="rt-scope" id="rt-scope">未选择按键</span></div>
+            <div class="rt-param" data-param="0">
+              <div class="rt-param-label"><label for="rt-range-0">触发上限</label><small>按下多少距离后触发 · 0.6–3.4 mm</small></div>
+              <input type="range" id="rt-range-0" data-rt-field="0" min="6" max="34" step="1" value="8">
+              <div class="stepper"><button class="step-btn" data-step="0" data-dir="-1" aria-label="触发上限减少 0.1 mm">−</button><input id="rt-value-0" data-rt-mm="0" type="number" min="0.6" max="3.4" step="0.1" value="0.8" aria-label="触发上限毫米"><button class="step-btn" data-step="0" data-dir="1" aria-label="触发上限增加 0.1 mm">+</button><span class="unit">mm</span></div>
+            </div>
+            <div class="rt-param" data-param="1">
+              <div class="rt-param-label"><label for="rt-range-1">触发下限</label><small>复位阈值，松开回到这里以上即重置 · 0.8–3.6 mm，须大于上限</small></div>
+              <input type="range" id="rt-range-1" data-rt-field="1" min="8" max="36" step="1" value="35">
+              <div class="stepper"><button class="step-btn" data-step="1" data-dir="-1" aria-label="触发下限减少 0.1 mm">−</button><input id="rt-value-1" data-rt-mm="1" type="number" min="0.8" max="3.6" step="0.1" value="3.5" aria-label="触发下限毫米"><button class="step-btn" data-step="1" data-dir="1" aria-label="触发下限增加 0.1 mm">+</button><span class="unit">mm</span></div>
+            </div>
+            <div class="rt-param" data-param="2">
+              <div class="rt-param-label"><label for="rt-range-2">动态阈值</label><small>RT 灵敏度，按下与松开共用 · 0.1–0.7 mm</small></div>
+              <input type="range" id="rt-range-2" data-rt-field="2" min="0" max="6" step="1" value="2">
+              <div class="stepper"><button class="step-btn" data-step="2" data-dir="-1" aria-label="动态阈值减少 0.1 mm">−</button><input id="rt-value-2" data-rt-mm="2" type="number" min="0.1" max="0.7" step="0.1" value="0.3" aria-label="动态阈值毫米"><button class="step-btn" data-step="2" data-dir="1" aria-label="动态阈值增加 0.1 mm">+</button><span class="unit">mm</span></div>
+            </div>
+            <div class="rt-preset-row">
+              <span class="rt-tb-label">预设</span>
+              <button class="btn btn-sm" data-rt-preset="type" title="触发上限 2.2 mm · 触发下限 3.0 mm · 动态阈值 0.4 mm">打字均衡</button>
+              <button class="btn btn-sm" data-rt-preset="drt" title="原版参考：DRT 1.6–2.4 mm / 0.5 mm">竞技快触</button>
+              <button class="btn btn-sm" data-rt-preset="narrow" title="原版参考：窄区间 1.6–1.7 mm">极速 RT</button>
+            </div>
+            <div class="rt-param-actions">
+              <span class="rt-actions-right"><button class="btn" id="rt-revert" disabled>撤销所选按键</button><button class="btn btn-primary" id="rt-apply" disabled>应用到所选按键</button></span>
+            </div>
+            <p class="rt-error" id="rt-error" role="alert" hidden></p>
+          </section>
+          <section class="panel rt-live" id="rt-live" data-active="false" aria-label="实时行程">
+            <div class="rt-panel-head">
+              <h2>实时行程</h2>
+              <span class="rt-live-tools">
+                <span class="rt-scope" id="rt-live-rate">0 mm 释放 · 4 mm 按到底</span>
+                <button class="btn btn-sm" id="rt-live-toggle" aria-pressed="false" disabled>已暂停 · 继续</button>
+              </span>
+            </div>
+            <div class="rt-inst">
+              <div class="gauge" id="rt-gauge">
+                <svg viewBox="0 0 330 236" preserveAspectRatio="xMidYMid meet" id="rt-gauge-svg" role="img" aria-label="0 到 4 毫米行程尺，显示触发上限、触发下限、RT 动态阈值、当前行程和峰值"></svg>
+              </div>
+              <div class="rt-inst-side">
+                <div class="rt-readout">
+                  <div class="rt-readout-key"><span class="key-badge" id="rt-live-name">等待按键</span></div>
+                  <div class="rt-readout-row">
+                    <div class="rt-readout-num"><small id="rt-live-label">当前行程</small><div class="rt-live-value"><strong id="rt-live-value">—</strong><span>mm</span></div></div>
+                    <div class="rt-readout-num rt-readout-peak"><small>峰值</small><p class="rt-live-peak"><b id="rt-live-peak">—</b> mm <button class="text-link" id="rt-live-reset">重置</button></p></div>
+                  </div>
+                </div>
+                <div class="rt-live-history">
+                  <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="最近六秒的行程曲线"><path d="M0 6H600M0 60H600M0 114H600"/><polyline id="rt-live-curve" points=""/></svg>
+                  <div class="rt-live-hist-foot"><span>最近 6 秒</span><span id="rt-live-msg">连接键盘后进入本页将自动开始全键监测</span></div>
+                </div>
+                <div class="rt-live-active" id="rt-live-active" aria-label="当前有行程的按键"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view page" id="view-calibration" hidden>
+        <div class="page-head"><div><h1>静电容校准 <span class="tag">实验性</span></h1><p>重新采集按键的释放基准。校准会改变设备数据，完成后无法撤销。</p></div></div>
+        <div class="section">
+          <ol class="steps" id="cal-steps"><li aria-current="step">准备</li><li>释放采样</li><li>按下采样</li></ol>
+          <div id="cal-body"></div>
+        </div>
+      </section>
+
+      <section class="view page" id="view-shortcuts" hidden>
+        <div class="page-head"><div><h1>宁芝组合键</h1><p id="shortcut-status">离线参考 · 连接后核对当前固件</p></div></div>
+        <div class="sc-toolbar">
+          <div class="sc-pills" id="sc-pills" role="group" aria-label="组合键分类"></div>
+          <span class="sc-count" id="sc-count"></span>
+        </div>
+        <div class="sc-list" id="sc-list"></div>
+        <p class="sc-foot">依据：已核对固件 mini84EC(S);V2.3.3;V1.0 的默认快捷键。组合键需在实体键盘上操作。</p>
+      </section>
+
+      <section class="view page" id="view-settings" hidden>
+        <div class="page-head"><div><h1>设置</h1><p>备份与恢复、设备参数、按键计数和使用帮助。</p></div></div>
+        <div class="subtabs" role="tablist" aria-label="设置分类" id="settings-tabs">
+          <button role="tab" data-stab="backups" aria-selected="true">备份与恢复</button>
+          <button role="tab" data-stab="parameters" aria-selected="false">设备参数</button>
+          <button role="tab" data-stab="counters" aria-selected="false">按键计数</button>
+          <button role="tab" data-stab="help" aria-selected="false">使用帮助</button>
+        </div>
+        <div class="stab-panel" id="stab-parameters" role="tabpanel" hidden>
+          <div class="subhead"><div><h2>设备参数 <span class="tag tag-muted">只读</span></h2><p>显示键盘报告的型号、固件与连接信息。</p></div></div>
+          <div class="section">
+            <table class="kv"><tbody>
+              <tr><th>型号</th><td>NiZ mini84v6pro（有线标准版）</td></tr>
+              <tr><th>固件</th><td id="param-firmware">mini84EC(S) V2.3.3</td></tr>
+              <tr><th>USB 标识</th><td>0483:5235</td></tr>
+              <tr><th>配置层</th><td>9 层（Program 1：层 1–3；Program 2：层 4–6；Program 3：层 7–9）</td></tr>
+              <tr><th>按键数</th><td>84</td></tr>
+              <tr><th>连接方式</th><td id="param-conn">未连接（离线演示）</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="stab-panel" id="stab-backups" role="tabpanel">
+          <div class="subhead"><div><h2>备份与恢复</h2><p>备份保存在当前浏览器，也可以导出为 JSON 文件长期保存。</p></div>
+            <div class="row"><button class="btn" id="import-btn"><svg class="i i-sm"><use href="#ic-upload"/></svg>导入 JSON</button><button class="btn" id="export-btn"><svg class="i i-sm"><use href="#ic-download"/></svg>导出当前配置</button></div>
+          </div>
+          <div class="section" id="factory-prompt">
+            <div class="row" style="justify-content:space-between">
+              <div><h2>下载出厂备份 JSON</h2><p class="sub" style="margin:0">第一次读取键盘后，建议先下载一份出厂配置文件。浏览器数据被清除后，本地备份也会消失。</p></div>
+              <button class="btn btn-primary" id="factory-btn"><svg class="i i-sm"><use href="#ic-download"/></svg>下载出厂备份 JSON</button>
+            </div>
+          </div>
+          <div class="section">
+            <h2>本地备份</h2><p class="sub">读取键盘和每次写入前，都会自动保存一份本地备份。</p>
+            <ul class="backup-list" id="backup-list"></ul>
+          </div>
+        </div>
+        <div class="stab-panel" id="stab-counters" role="tabpanel" hidden>
+          <div class="subhead"><div><h2>按键计数</h2><p>查看各键累计按下次数，数据来自键盘。</p></div><button class="btn" id="counter-refresh">重新读取</button></div>
+          <div class="section">
+            <div class="stat-line"><strong id="counter-total">0</strong><span>全部按键累计次数</span></div>
+            <div class="counter-list" id="counter-list"></div>
+          </div>
+        </div>
+        <div class="stab-panel" id="stab-help" role="tabpanel" hidden>
+          <div class="subhead"><div><h2>使用帮助</h2><p>常见操作和注意事项。</p></div></div>
+          <div class="section">
+            <div class="help-item"><h3>连接键盘</h3><p>使用桌面版 Chrome 或 Edge，通过 USB 数据线连接 mini84v6pro，并先关闭宁芝原厂驱动。</p></div>
+            <div class="help-item"><h3>改键</h3><p>点击键帽选中，再点击下方功能。右键点击键帽可以撤销这个键的修改。组合键可加入左右修饰键。</p></div>
+            <div class="help-item"><h3>层</h3><p>设备共 9 层，分为 Program 1（层 1–3）、Program 2（层 4–6）、Program 3（层 7–9）。Office 使用固件内置默认键位表。</p></div>
+            <div class="help-item"><h3>保存</h3><p>修改先留在页面。点击「保存到键盘」后会先显示全部变更，确认后写入并读回核对。</p></div>
+            <div class="help-item"><h3>备份</h3><p>重要配置请在「备份与恢复」中下载 JSON 文件保存。</p></div>
+          </div>
+          <div class="help-feedback">
+            <div><h3>反馈与建议</h3><p>遇到问题或有功能建议、说明纠错，可以填写反馈。反馈通过邮件或 GitHub Issue 提交，网页不会自动发送。</p></div>
+            <button class="btn" type="button" id="help-feedback"><svg class="i i-sm"><use href="#ic-feedback"/></svg>使用反馈</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="compat-pop" id="compat-pop" popover>
+  <h2>兼容说明</h2>
+  <dl>
+    <dt>支持型号</dt><dd>mini84v6pro 有线标准版</dd>
+    <dt>固件</dt><dd>mini84EC(S) V2.3.3（USB 0483:5235）</dd>
+    <dt>连接方式</dt><dd>USB 数据线，不支持蓝牙和 2.4G</dd>
+    <dt>浏览器</dt><dd>桌面版 Chrome 或 Edge</dd>
+    <dt>连接前</dt><dd>请先关闭宁芝原厂驱动</dd>
+  </dl>
+  <p>mini84 V2 和其他 NiZ 型号尚未适配。未连接时为离线演示，修改不会写入设备。</p>
+</div>
+
+<dialog class="modal" id="connect-modal" aria-labelledby="connect-title">
+  <div class="modal-head"><h2 id="connect-title">连接键盘</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="i"><use href="#ic-close"/></svg></button></div>
+  <div class="modal-body" id="connect-body"></div>
+  <div class="modal-foot" id="connect-foot"></div>
+</dialog>
+
+<dialog class="modal" id="save-modal" aria-labelledby="save-title">
+  <div class="modal-head"><h2 id="save-title">保存到键盘</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="i"><use href="#ic-close"/></svg></button></div>
+  <div class="modal-body" id="save-body"></div>
+  <div class="modal-foot" id="save-foot"></div>
+</dialog>
+
+<dialog class="modal" id="app-modal" aria-labelledby="app-modal-title">
+  <div class="modal-head"><h2 id="app-modal-title"></h2><button class="icon-btn" data-close aria-label="关闭"><svg class="i"><use href="#ic-close"/></svg></button></div>
+  <div class="modal-body" id="app-modal-body"></div>
+  <div class="modal-foot" id="app-modal-foot"></div>
+</dialog>
+
+<dialog class="modal fb-modal" id="feedback-modal" aria-labelledby="feedback-title">
+  <div class="modal-head"><h2 id="feedback-title">使用反馈</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="i"><use href="#ic-close"/></svg></button></div>
+  <div class="modal-body fb-body" id="feedback-form"></div>
+</dialog>
+
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+<p id="status-text" hidden></p>
+</body>
+</html>

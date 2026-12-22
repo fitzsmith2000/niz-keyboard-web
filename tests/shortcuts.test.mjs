@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {KEY_NAMES,keyName} from '../dist/keycodes.js';
-import {shortcutEntries} from '../dist/shortcuts.js';
+import {KEY_NAMES,keyName} from '../dist/v1/keycodes.js';
+import {shortcutEntries} from '../dist/v1/shortcuts.js';
 
 const read=path=>readFile(new URL(`../${path}`,import.meta.url),'utf8');
 
@@ -71,7 +71,7 @@ test('shortcut catalog covers verified firmware defaults and drops stale manual 
 
 test('RT footnote, layer copy and docs use verified trigger gears and program mapping',async()=>{
   const [rt,app,html,readme,parity,protocol]=await Promise.all([
-    read('dist/rt.js'),read('dist/app.js'),read('dist/index.html'),read('README.md'),read('FEATURE_PARITY.md'),read('RT_PROTOCOL.md')
+    read('dist/v1/rt.js'),read('dist/v1/app.js'),read('dist/v1/index.html'),read('README.md'),read('FEATURE_PARITY.md'),read('RT_PROTOCOL.md')
   ]);
   for(const source of [rt,readme,parity,protocol]){
     assert.match(source,/10/);

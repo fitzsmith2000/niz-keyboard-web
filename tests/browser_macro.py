@@ -9,7 +9,7 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
     page=browser.new_page(viewport={'width':1440,'height':1000})
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto('http://127.0.0.1:4180/')
+    page.goto('http://127.0.0.1:4180/v1/')
     page.wait_for_load_state('networkidle')
     page.locator('[data-category="mouse"]').click()
     assert page.locator('#palette button').count()==10

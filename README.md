@@ -1,12 +1,15 @@
-# NiZ Web
+# 宁芝键盘网页驱动 Nizy
 
-Plum/NiZ/宁芝 mini84v6pro 的网页驱动，使用原厂协议和 WebHID。界面依据 Wootility v5.4.2 的实际演示页面重做：深色双栏导航、顶部配置与保存栏、键盘旁的层选择、下方的按键编辑和功能库。
+Plum/NiZ/宁芝 mini84v6pro 的网页驱动，使用原厂协议和 WebHID。打开站点后先选择版本：`/v1/` 保留完整的 NiZ Web 1.0 界面，`/v2/` 是 Nizy 2.0 alpha 浅色精密仪器界面。两个版本都连接同一套原厂协议、WebHID、本地备份和组合键资料。
 
 适配型号：mini84EC(S) V2.3.3，USB 0483:5235，84 键 × 9 层。无需安装桌面驱动，保留原厂固件；不是 QMK 固件或 VIA 协议的移植。
 
 ## 使用
 
 网页：[fitzsmith2000.github.io/niz-keyboard-web](https://fitzsmith2000.github.io/niz-keyboard-web/)
+
+- [v1 稳定版](https://fitzsmith2000.github.io/niz-keyboard-web/v1/)
+- [v2 alpha](https://fitzsmith2000.github.io/niz-keyboard-web/v2/)
 
 
 使用桌面 Chrome 或 Edge 打开已部署的 HTTPS 页面，点击「连接键盘」，在浏览器授权框选择 mini84v6pro。连接后读取全部配置并自动保存本地备份。
@@ -54,9 +57,9 @@ node --test tests/*.test.mjs
 python3 -m http.server 4179 --bind 127.0.0.1 --directory dist
 ```
 
-在 `http://127.0.0.1:4179/` 打开。可通过环境变量 `NIZ_NATIVE_FIXTURE=/absolute/path/backup.json` 让协议检查额外读取一份本机原生备份，该文件不会加入项目。
+在 `http://127.0.0.1:4179/` 打开版本选择页，或直接访问 `/v1/` 与 `/v2/`。可通过环境变量 `NIZ_NATIVE_FIXTURE=/absolute/path/backup.json` 让协议检查额外读取一份本机原生备份，该文件不会加入项目。
 
-主要文件：`dist/protocol.js` 是 NiZ 报告编解码；`dist/hid.js` 是 WebHID 通信；`dist/storage.js` 处理浏览器备份；`dist/app.js` 负责交互。部署清单见 `.openai/hosting.json`。
+主要文件：`dist/v1/` 是完整保留的 1.0 站点；`dist/v2/` 是 Nizy 2.0 alpha。`protocol.js` 是 NiZ 报告编解码；`hid.js` 是 WebHID 通信；`storage.js` 处理浏览器备份。部署清单见 `.openai/hosting.json`。
 
 ## 设计与协议参考
 

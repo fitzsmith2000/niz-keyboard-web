@@ -1,10 +1,10 @@
-import {parseTravel,chooseTravel} from '../dist/tracking.js';
-import {triggerPackets} from '../dist/rt.js';
+import {parseTravel,chooseTravel} from '../dist/v1/tracking.js';
+import {triggerPackets} from '../dist/v1/rt.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {command,encode,decode,parseReports,validateSnapshot,demoSnapshot,equal,parseBlob,MODEL} from '../dist/protocol.js';
-import {NiZDevice} from '../dist/hid.js';
+import {command,encode,decode,parseReports,validateSnapshot,demoSnapshot,equal,parseBlob,MODEL} from '../dist/v1/protocol.js';
+import {NiZDevice} from '../dist/v1/hid.js';
 
 test('756 records across nine layers and native JSON fixture are accepted',async()=>{
   assert.equal(validateSnapshot(demoSnapshot()).mappings.length,756);
@@ -231,6 +231,11 @@ test('closing a polling connection waits for its pending response and closes wit
   const count=device.sent.length;await new Promise(resolve=>setTimeout(resolve,150));assert.equal(device.sent.length,count);
 });
 
+test('v2 protocol modules stay identical to the preserved v1 copies',async()=>{
+  for(const name of ['protocol.js','hid.js','storage.js','keycodes.js','tracking.js','travel-motion.js','rt.js','shortcuts.js']){
+    assert.equal(await readFile(new URL(`../dist/v2/${name}`,import.meta.url),'utf8'),await readFile(new URL(`../dist/v1/${name}`,import.meta.url),'utf8'),name);
+  }
+});
 test('automatic focus detects any key, keeps simultaneous keys and ignores release-end noise',()=>{
   const sample=(key,raw)=>parseTravel(command(0xcf,[key,raw]),key);
   assert.equal(chooseTravel([sample(1,1),sample(48,2)],new Map(),null).focused,null);
