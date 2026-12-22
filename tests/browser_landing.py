@@ -13,6 +13,11 @@ with sync_playwright() as p:
     assert 'NiZ mini84v6pro' in page.locator('.model').inner_text()
     assert page.locator('#enter-v1').get_attribute('href') in ('./v1/', 'v1/')
     assert page.locator('#enter-v2').get_attribute('href') in ('./v2/', 'v2/')
+    assert page.locator('#enter-v1').inner_text() == 'v1'
+    assert page.locator('#enter-v2').inner_text() == 'v2 alpha'
+    assert '稳定版' not in page.locator('body').inner_text()
+    assert '进入 v1' not in page.locator('body').inner_text()
+    assert '体验 v2' not in page.locator('body').inner_text()
     html = page.content()
     for token in ['<title>', 'name="description"', 'name="keywords"', 'rel="canonical"', 'og:title', 'twitter:card', 'SoftwareApplication', 'mini84EC(S) V2.3.3']:
         assert token in html, token
@@ -21,12 +26,16 @@ with sync_playwright() as p:
     page.wait_for_load_state('networkidle')
     assert page.locator('#keyboard .key').count() == 84
     assert page.locator('.nav-item[data-view="keymap"]').count() == 1
+    assert '稳定版' not in page.locator('body').inner_text()
+    assert page.locator('a[href="../v2/"]').inner_text() == 'v2 alpha'
     page.goto('http://127.0.0.1:4180/', wait_until='networkidle')
     page.locator('#enter-v2').click()
     page.wait_for_url('**/v2/')
     page.wait_for_load_state('networkidle')
     assert page.locator('.brand-name').inner_text() == 'Nizy'
     assert page.locator('#keyboard .key').count() == 84
+    assert page.locator('.side-switch a[href="../v1/"]').inner_text() == 'v1'
+    assert '稳定版' not in page.locator('body').inner_text()
     page.goto('http://127.0.0.1:4180/v1/', wait_until='networkidle')
     v1_errors = []
     page.on('pageerror', lambda e: v1_errors.append(str(e)))

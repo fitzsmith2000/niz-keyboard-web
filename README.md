@@ -8,7 +8,7 @@ Plum/NiZ/宁芝 mini84v6pro 的网页驱动，使用原厂协议和 WebHID。打
 
 网页：[fitzsmith2000.github.io/niz-keyboard-web](https://fitzsmith2000.github.io/niz-keyboard-web/)
 
-- [v1 稳定版](https://fitzsmith2000.github.io/niz-keyboard-web/v1/)
+- [v1](https://fitzsmith2000.github.io/niz-keyboard-web/v1/)
 - [v2 alpha](https://fitzsmith2000.github.io/niz-keyboard-web/v2/)
 
 
